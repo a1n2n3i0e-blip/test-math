@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>皮克斯風格：記憶核心救援大作戰｜五年級數學第五單元</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* 頂部故事進度條 */
+    .story-header {
+      background: linear-gradient(90deg, #1e293b, #312e81);
+      color: white;
+      padding: 18px 24px;
+    }
+
+    .story-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge-mode {
+      background: var(--accent);
+      color: #1e293b;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .student-tag {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* 救援軌道視覺 */
+    .rescue-track {
+      position: relative;
+      background: rgba(255, 255, 255, 0.12);
+      height: 54px;
+      border-radius: 16px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .track-line {
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 3px;
+      z-index: 1;
+    }
+
+    .track-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24, #34d399);
+      border-radius: 3px;
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hero-avatar {
+      position: relative;
+      z-index: 2;
+      font-size: 1.8rem;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+    }
+
+    .goal-avatar {
+      position: relative;
+      z-index: 2;
+      font-size: 1.8rem;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+    }
+
+    .story-caption {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      color: #fde68a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 內容區 */
+    .content-body {
+      padding: 28px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+
+    .intro-box {
+      background: #f8fafc;
+      border-left: 5px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--primary);
+    }
+
+    .warning-note {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #1e293b;
+      width: 100%;
+    }
+
+    .btn-accent:hover {
+      background: #d97706;
+      color: white;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+      width: 100%;
+    }
+
+    /* 題目卡片 */
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .q-type-pill {
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .q-text {
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.65;
+      color: #0f172a;
+      background: #f8fafc;
+      padding: 20px;
+      border-radius: 16px;
+      border: 2px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 15px 18px;
+      background: white;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #e0e7ff;
+      color: #1e1b4b;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .feedback-box {
+      padding: 16px 20px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .feedback-box.ok {
+      background: #ecfdf5;
+      border: 2px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .feedback-box.err {
+      background: #fef2f2;
+      border: 2px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    /* 結算與統計 */
+    .score-hero {
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #eef2ff, #fef3c7);
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .score-number {
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .stat-pills {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .stat-pill {
+      background: white;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .sync-status {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .sync-sending { background: #e0f2fe; color: #0369a1; }
+    .sync-ok { background: #dcfce7; color: #166534; }
+    .sync-warn { background: #fef3c7; color: #92400e; }
+
+    .wrong-item-card {
+      background: #fff1f2;
+      border: 1.5px solid #fecdd3;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- 頂部故事與救援進度條 -->
+    <div class="story-header">
+      <div class="story-title-row">
+        <span class="badge-mode" id="modeBadge">🎬 正式救援任務（限一次作答）</span>
+        <span class="student-tag" id="studentHeaderTag">尚未登入探險員</span>
+      </div>
+      <div style="font-size: 1.15rem; font-weight: 800;" id="stageTitle">
+        任務目標：穿越比例迷宮，拯救被困在記憶高塔的「樂樂核心」！
+      </div>
+      <div class="rescue-track">
+        <div class="track-line">
+          <div class="track-fill" id="trackFill"></div>
+        </div>
+        <div class="hero-avatar" id="heroIcon" title="救援小隊">🚀</div>
+        <div class="goal-avatar" id="goalIcon" title="受困的樂樂核心">✨🧚‍♀️</div>
+      </div>
+      <div class="story-caption">
+        <span id="storyNarrative">輸入班級座號姓名，啟動飛船引擎！</span>
+        <span id="progressText">進度：0 / 10 關</span>
+      </div>
+    </div>
+
+    <div class="content-body">
+      <!-- 畫面 1：身分鎖定登入頁 -->
+      <div id="screenLogin">
+        <h2>🧑‍🚀 探險員身分登錄（鎖定機制）</h2>
+        <div class="intro-box">
+          <strong>劇情任務：</strong>記憶總部的「樂樂核心」被困在<strong>第五單元：比與比值</strong>的能量封印裡！每答對一題，救援飛船就會前進一格並充能；全數完成後，系統將自動把你的<strong>第一次正式救援成績</strong>傳送給老師。
+        </div>
+        <div class="warning-note">
+          ⚠️ <strong>重要規則：</strong>本裝置<strong>每位學生僅有一次正式作答與成績回傳機會</strong>，登入開始後將鎖定身分，無法切換座號或重複刷分。請確認資料正確再出發！
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="inputClass">班級（例如：501）</label>
+            <input type="text" id="inputClass" placeholder="請輸入班級" maxlength="10" />
+          </div>
+          <div class="form-group">
+            <label for="inputSeat">座號（兩位數，如 05）</label>
+            <input type="text" id="inputSeat" placeholder="請輸入座號" maxlength="4" />
+          </div>
+          <div class="form-group">
+            <label for="inputName">姓名</label>
+            <input type="text" id="inputName" placeholder="請輸入真實姓名" maxlength="12" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="startOfficialMission()">🚀 鎖定身分，開始正式救援任務（10題）</button>
+      </div>
+
+      <!-- 畫面 2：作答闖關區（正式任務 / 錯題修練 / 隱藏關卡共用） -->
+      <div id="screenQuiz" class="hidden">
+        <div class="q-meta">
+          <span class="q-type-pill" id="qCategory">比與比值</span>
+          <span id="qCounter">第 1 / 10 題</span>
+        </div>
+        <div class="q-text" id="qPrompt">題目載入中...</div>
+        <div class="options-list" id="optionsContainer"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden"></div>
+
+        <button class="btn btn-primary" id="btnSubmitAnswer" onclick="submitCurrentAnswer()">確認送出答案</button>
+        <button class="btn btn-primary hidden" id="btnNextQuestion" onclick="goNextQuestion()">繼續前進下一關 ➡️</button>
+      </div>
+
+      <!-- 畫面 3：正式成績結算 ＋ 進入錯題修練區 -->
+      <div id="screenResult" class="hidden">
+        <div class="score-hero">
+          <div style="font-weight: 800; color: #4338ca; margin-bottom: 6px;" id="resultRankTitle">救援任務結算報告</div>
+          <div class="score-number"><span id="finalScore">0</span> 分</div>
+          <div class="stat-pills">
+            <span class="stat-pill" id="statCorrect">答對：0 / 10 題</span>
+            <span class="stat-pill" id="statTime">耗時：0 秒</span>
+            <span class="stat-pill" id="statLocked">🔒 正式成績已鎖定</span>
+          </div>
+        </div>
+
+        <div id="syncStatusBox" class="sync-status sync-sending">
+          📡 正在將正式成績自動回傳至老師的 Google 試算表...
+        </div>
+
+        <!-- 若有錯題：強制先進入錯題訂正重新答題 -->
+        <div id="wrongGateSection" class="hidden">
+          <div class="intro-box" style="border-left-color: var(--danger); background: #fff1f2;">
+            <strong>🛠️ 記憶核心修復室（錯題重練區）：</strong><br>
+            你還有 <strong id="wrongCountText">0</strong> 題沒有完全掌握！必須進入錯題區<strong>重新答對每一題並看懂解析</strong>，才能解鎖<strong>「隱藏練習關卡（6題）」</strong>進行二次挑戰喔！
+          </div>
+          <button class="btn btn-accent" onclick="startWrongReview()">🔧 進入錯題區，重新答題學會它！</button>
+        </div>
+
+        <!-- 若全對或已完成錯題訂正：解鎖隱藏練習關卡 -->
+        <div id="bonusUnlockSection" class="hidden">
+          <div class="intro-box" style="border-left-color: var(--success); background: #ecfdf5;">
+            <strong>🌟 隱藏關卡已解鎖！</strong><br>
+            太棒了！你已經把所有觀念都學會了。現在可以啟動<strong>「隱藏特訓關卡（6題）」</strong>重新挑戰一次，測試你的真實實力！（註：隱藏關卡為自我挑戰，不會覆蓋第一次正式成績）
+          </div>
+          <button class="btn btn-success" onclick="startHiddenChallenge()">🔥 啟動隱藏練習關卡（6題挑戰）</button>
+        </div>
+
+        <div id="hiddenSummarySection" class="hidden" style="margin-top: 16px;">
+          <div class="intro-box" style="border-left-color: #8b5cf6; background: #f5f3ff;">
+            <strong>🏆 隱藏特訓關卡完成！</strong><br>
+            本次 6 題特訓得分：<strong id="hiddenScoreText">0</strong> 分（答對 <strong id="hiddenCorrectText">0</strong> / 6 題）。<br>
+            <span id="poolStatusText" style="font-size:0.9rem;color:#5b21b6;"></span>
+          </div>
+          <button class="btn btn-primary" onclick="startHiddenChallenge()">🔄 再挑戰一次隱藏關卡（6題）</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*****************************************************************
+     * 【老師設定區】請將下方 GOOGLE_FORM_ACTION 與 entry 欄位換成你的表單
+     * （若尚未設定，網頁仍可正常遊玩，並會在畫面上提示尚未綁定表單網址）
+     *****************************************************************/
+    const TEACHER_CONFIG = {
+      GOOGLE_FORM_ACTION: "", // 例如: "https://docs.google.com/forms/d/e/1FAIpQLSc.../formResponse"
+      FIELDS: {
+        className: "entry.111111111", // 班級欄位 ID
+        seatNo:    "entry.222222222", // 座號欄位 ID
+        studentName:"entry.333333333",// 姓名欄位 ID
+        score:     "entry.444444444", // 正式分數欄位 ID
+        duration:  "entry.555555555", // 作答耗時(秒)欄位 ID
+        wrongIds:  "entry.666666666"  // 錯題題號紀錄欄位 ID
+      }
+    };
+
+    /*****************************************************************
+     * 精選自上傳題庫（國小數學第五單元：比與比值、最簡整數比、比例分配）
+     *****************************************************************/
+    const QUESTION_BANK = [
+      {
+            "id": "Q01",
+            "category": "相等的比",
+            "prompt": "秋水堂老闆調出四杯咖啡牛奶，黑咖啡和牛奶的用量比分別是：(甲) 3：7、(乙) 15：10、(丙) 7：21、(丁) 6：14。哪兩杯咖啡牛奶的味道相同？",
+            "options": [
+                  "甲和乙",
+                  "甲和丁",
+                  "乙和丙",
+                  "丙和丁"
+            ],
+            "answer": "甲和丁",
+            "explanation": "求比值或化簡：(甲) 3：7 比值為 3/7；(丁) 6：14 同除以 2 等於 3：7，比值也是 3/7，所以味道相同。"
+      },
+      {
+            "id": "Q02",
+            "category": "比的應用",
+            "prompt": "小硯班上的女生人數對男生人數的比是 4：5，已知女生有 12 人，請問男生有幾人？",
+            "options": [
+                  "15 人",
+                  "16 人",
+                  "20 人",
+                  "9 人"
+            ],
+            "answer": "15 人",
+            "explanation": "4：5 ＝ 12：□，因為 12 ÷ 4 ＝ 3（放大3倍），所以男生人數 □ ＝ 5 × 3 ＝ 15 人。"
+      },
+      {
+            "id": "Q03",
+            "category": "比例分配",
+            "prompt": "60 平方公尺的花圃分為甲、乙兩區，甲區面積對乙區面積的比是 2：3，甲、乙兩區的面積各是多少平方公尺？",
+            "options": [
+                  "甲區 24 平方公尺，乙區 36 平方公尺",
+                  "甲區 20 平方公尺，乙區 40 平方公尺",
+                  "甲區 30 平方公尺，乙區 30 平方公尺",
+                  "甲區 12 平方公尺，乙區 18 平方公尺"
+            ],
+            "answer": "甲區 24 平方公尺，乙區 36 平方公尺",
+            "explanation": "總份數為 2 ＋ 3 ＝ 5 份。甲區占 2/5：60 × 2/5 ＝ 24；乙區占 3/5：60 × 3/5 ＝ 36。"
+      },
+      {
+            "id": "Q04",
+            "category": "最簡單整數比",
+            "prompt": "30 元可以買到 9 枝鉛筆，請問「價錢對鉛筆數」的最簡單整數比與比值各是多少？",
+            "options": [
+                  "10：3，比值 10/3",
+                  "3：10，比值 3/10",
+                  "30：9，比值 3",
+                  "9：30，比值 9/30"
+            ],
+            "answer": "10：3，比值 10/3",
+            "explanation": "價錢對鉛筆數 ＝ 30：9，前後項同除以最大公因數 3，得到最簡單整數比 10：3，比值為 10 ÷ 3 ＝ 10/3。"
+      },
+      {
+            "id": "Q05",
+            "category": "面積與邊長比",
+            "prompt": "甲正方形邊長 8 公分，乙正方形邊長 12 公分，甲正方形面積對乙正方形面積的最簡單整數比是多少？",
+            "options": [
+                  "2：3",
+                  "4：9",
+                  "8：12",
+                  "16：24"
+            ],
+            "answer": "4：9",
+            "explanation": "先算面積！甲面積 ＝ 8 × 8 ＝ 64，乙面積 ＝ 12 × 12 ＝ 144。64：144 同除以 16 ＝ 4：9。"
+      },
+      {
+            "id": "Q06",
+            "category": "比例分配",
+            "prompt": "永哲和小聰分別出了 55 元、80 元，合買 243 顆彈珠，若按照出錢金額比例分配，永哲可以分得多少顆彈珠？",
+            "options": [
+                  "99 顆",
+                  "144 顆",
+                  "108 顆",
+                  "81 顆"
+            ],
+            "answer": "99 顆",
+            "explanation": "金額比 55：80 ＝ 11：16，總份數 11 ＋ 16 ＝ 27 份。永哲分得 243 × (11/27) ＝ 99 顆。"
+      },
+      {
+            "id": "Q07",
+            "category": "周長與面積比",
+            "prompt": "一個周長是 390 公尺的長方形沙坑，已知長對寬的比是 8：5，這個沙坑的面積是多少平方公尺？",
+            "options": [
+                  "9000 平方公尺",
+                  "36000 平方公尺",
+                  "4500 平方公尺",
+                  "18000 平方公尺"
+            ],
+            "answer": "9000 平方公尺",
+            "explanation": "周長 390 公尺包含 2 個長和 2 個寬，所以「長＋寬」＝ 390 ÷ 2 ＝ 195 公尺。長 ＝ 120，寬 ＝ 75，面積 ＝ 9000。"
+      },
+      {
+            "id": "Q08",
+            "category": "比例調配",
+            "prompt": "食鹽水中，食鹽對食鹽水的重量比是 3：20。如果想調配 2000 公克的食鹽水，需要多少公克的食鹽？",
+            "options": [
+                  "300 公克",
+                  "600 公克",
+                  "1700 公克",
+                  "150 公克"
+            ],
+            "answer": "300 公克",
+            "explanation": "3：20 ＝ □：2000，2000 ÷ 20 ＝ 100 倍，所以食鹽需要 3 × 100 ＝ 300 公克。"
+      },
+      {
+            "id": "Q09",
+            "category": "求未知數",
+            "prompt": "算算看，如果 42：□ ＝ 21：30，那麼 □ 是多少？",
+            "options": [
+                  "60",
+                  "15",
+                  "21",
+                  "84"
+            ],
+            "answer": "60",
+            "explanation": "觀察前項：42 是 21 的 2 倍，所以後項 □ 也是 30 的 2 倍，□ ＝ 30 × 2 ＝ 60。"
+      },
+      {
+            "id": "Q10",
+            "category": "小數化簡比",
+            "prompt": "把 9.6：8.4 化為最簡單整數比是多少？",
+            "options": [
+                  "8：7",
+                  "96：84",
+                  "16：14",
+                  "48：42"
+            ],
+            "answer": "8：7",
+            "explanation": "先同乘以 10 變成整數比 96：84，再同除以最大公因數 12，得到 8：7。"
+      },
+      {
+            "id": "Q11",
+            "category": "分數化簡比",
+            "prompt": "把 2/5：5/6 化為最簡單整數比是多少？",
+            "options": [
+                  "12：25",
+                  "2：5",
+                  "5：6",
+                  "10：30"
+            ],
+            "answer": "12：25",
+            "explanation": "分母 5 和 6 的最小公倍數是 30，前後項同乘以 30，得到 12：25。"
+      },
+      {
+            "id": "Q12",
+            "category": "兩數相差",
+            "prompt": "甲數對乙數的比是 2：13，若乙數是 65，那麼甲、乙兩數相差多少？",
+            "options": [
+                  "55",
+                  "10",
+                  "75",
+                  "50"
+            ],
+            "answer": "55",
+            "explanation": "2：13 ＝ □：65，甲數 ＝ 10。兩數相差 65 － 10 ＝ 55。"
+      },
+      {
+            "id": "Q13",
+            "category": "比例變化",
+            "prompt": "在 420 毫升的柳橙汁中，柳橙原汁對水的比是 4：3。加入 100 毫升的水後，柳橙原汁對水的最簡單整數比是多少？",
+            "options": [
+                  "6：7",
+                  "4：4",
+                  "24：18",
+                  "3：4"
+            ],
+            "answer": "6：7",
+            "explanation": "原汁 240 毫升、水 180 毫升；加水後水變 280 毫升，240：280 ＝ 6：7。"
+      },
+      {
+            "id": "Q14",
+            "category": "比值的意義",
+            "prompt": "甲班有 24 位學生，有 7/8 的學生數學考試及格。請問「考試及格人數和不及格人數」的簡單整數比為何？",
+            "options": [
+                  "7：1",
+                  "7：8",
+                  "8：1",
+                  "8：7"
+            ],
+            "answer": "7：1",
+            "explanation": "及格占 7/8（21人），不及格占 1/8（3人），21：3 ＝ 7：1。"
+      },
+      {
+            "id": "Q15",
+            "category": "生活情境比",
+            "prompt": "餐廳裡有 5 面鋪磁磚的牆，每面牆有 8 排白色磁磚和 2 排黑色磁磚，每排都是 12 塊。每面牆上「黑色磁磚數量和全部磁磚數量」的最簡單整數比是多少？",
+            "options": [
+                  "1：5",
+                  "1：4",
+                  "2：5",
+                  "1：3"
+            ],
+            "answer": "1：5",
+            "explanation": "黑色 2 排，全部 10 排，2：10 ＝ 1：5。"
+      },
+      {
+            "id": "Q16",
+            "category": "幾何面積比",
+            "prompt": "有 A、B 兩個長方形，長的比為 3：5，寬的比為 4：7，請問兩個長方形的面積比為何？",
+            "options": [
+                  "12：35",
+                  "7：12",
+                  "3：7",
+                  "15：28"
+            ],
+            "answer": "12：35",
+            "explanation": "面積比 ＝ (3 × 4)：(5 × 7) ＝ 12：35。"
+      },
+      {
+            "id": "Q17",
+            "category": "比的應用",
+            "prompt": "圖書室中，科學類對文學類書籍的比是 3：6，文學類的書有 700 本，科學類的書有幾本？",
+            "options": [
+                  "350 本",
+                  "1400 本",
+                  "300 本",
+                  "400 本"
+            ],
+            "answer": "350 本",
+            "explanation": "3：6 ＝ □：700，700 ÷ 6 ＝ 350/3，□ ＝ 3 × (350/3) ＝ 350 本。"
+      },
+      {
+            "id": "Q18",
+            "category": "比的應用",
+            "prompt": "每一面國旗的寬對長的比都是 2/3：1，有一面國旗寬 60 公分，長是幾公分？",
+            "options": [
+                  "90 公分",
+                  "40 公分",
+                  "120 公分",
+                  "180 公分"
+            ],
+            "answer": "90 公分",
+            "explanation": "2/3：1 ＝ 60：□，60 ÷ (2/3) ＝ 90 公分。"
+      },
+      {
+            "id": "Q19",
+            "category": "比例分配",
+            "prompt": "上倫國小六年級有學生 320 人，已知男生對女生的人數比是 9：7，男、女生各有多少人？",
+            "options": [
+                  "男生 180 人，女生 140 人",
+                  "男生 160 人，女生 160 人",
+                  "男生 200 人，女生 120 人",
+                  "男生 140 人，女生 180 人"
+            ],
+            "answer": "男生 180 人，女生 140 人",
+            "explanation": "9 ＋ 7 ＝ 16，男生 320 × 9/16 ＝ 180 人，女生 320 × 7/16 ＝ 140 人。"
+      },
+      {
+            "id": "Q20",
+            "category": "求未知數",
+            "prompt": "4：7 ＝ 8：14 ＝ 12：□ ＝ △：28，□ 和 △ 合起來是多少？",
+            "options": [
+                  "37",
+                  "21",
+                  "16",
+                  "49"
+            ],
+            "answer": "37",
+            "explanation": "□ ＝ 21，△ ＝ 16，21 ＋ 16 ＝ 37。"
+      },
+      {
+            "id": "Q21",
+            "category": "比的應用",
+            "prompt": "星光管弦樂團的管樂部人數對弦樂部人數的比是 3：7，管樂部有 24 人，弦樂部有多少人？",
+            "options": [
+                  "56 人",
+                  "42 人",
+                  "10 人",
+                  "64 人"
+            ],
+            "answer": "56 人",
+            "explanation": "3：7 ＝ 24：□，24 ÷ 3 ＝ 8，□ ＝ 7 × 8 ＝ 56 人。"
+      },
+      {
+            "id": "Q22",
+            "category": "比例分配",
+            "prompt": "霈玉製作 2400 毫升的蜂蜜檸檬汁，蜂蜜對檸檬汁的比是 3：5，蜂蜜有多少毫升？",
+            "options": [
+                  "900 毫升",
+                  "1500 毫升",
+                  "800 毫升",
+                  "1200 毫升"
+            ],
+            "answer": "900 毫升",
+            "explanation": "3 ＋ 5 ＝ 8，蜂蜜占 3/8：2400 × 3/8 ＝ 900 毫升。"
+      },
+      {
+            "id": "Q23",
+            "category": "比與比值",
+            "prompt": "平安國小的學生人數是 1600 人，老師的人數是 96 人，老師人數對學生人數的比值是多少？",
+            "options": [
+                  "3/50",
+                  "50/3",
+                  "3/25",
+                  "6/100"
+            ],
+            "answer": "3/50",
+            "explanation": "96 ÷ 1600 ＝ 96/1600 ＝ 3/50。"
+      },
+      {
+            "id": "Q24",
+            "category": "比與比值",
+            "prompt": "媽媽把 1200 元分給兄弟兩人，哥哥分得 800 元，哥哥對弟弟分得錢數的比值是多少？",
+            "options": [
+                  "2",
+                  "1/2",
+                  "3/2",
+                  "2/3"
+            ],
+            "answer": "2",
+            "explanation": "弟弟分得 1200 － 800 ＝ 400 元，800 ÷ 400 ＝ 2。"
+      },
+      {
+            "id": "Q25",
+            "category": "體積比",
+            "prompt": "甲正方體的邊長 6 公分，乙正方體的邊長 10 公分，甲正方體體積對乙正方體體積的最簡單整數比是多少？",
+            "options": [
+                  "27：125",
+                  "3：5",
+                  "9：25",
+                  "6：10"
+            ],
+            "answer": "27：125",
+            "explanation": "甲體積 216，乙體積 1000，216：1000 同除以 8 ＝ 27：125。"
+      },
+      {
+            "id": "Q26",
+            "category": "比的應用",
+            "prompt": "小明泡奶茶，牛奶對紅茶的比是 2：5，200 毫升的牛奶要放幾毫升的紅茶？",
+            "options": [
+                  "500 毫升",
+                  "80 毫升",
+                  "400 毫升",
+                  "1000 毫升"
+            ],
+            "answer": "500 毫升",
+            "explanation": "2：5 ＝ 200：□，200 ÷ 2 ＝ 100，□ ＝ 500 毫升。"
+      },
+      {
+            "id": "Q27",
+            "category": "比例分配",
+            "prompt": "一條緞帶長 12 公尺，按照 1：5 的比例分給小明和芷晴，小明分得幾公尺的緞帶？",
+            "options": [
+                  "2 公尺",
+                  "10 公尺",
+                  "6 公尺",
+                  "3 公尺"
+            ],
+            "answer": "2 公尺",
+            "explanation": "1 ＋ 5 ＝ 6，小明占 1/6：12 × 1/6 ＝ 2 公尺。"
+      },
+      {
+            "id": "Q28",
+            "category": "比的應用",
+            "prompt": "金桔檸檬汁中金桔汁對檸檬汁的比值是 3/5，當檸檬汁有 4 5/9 公升時，要多少公升的金桔汁才能調出相同濃度？",
+            "options": [
+                  "2 11/15 公升",
+                  "3 公升",
+                  "7 2/5 公升",
+                  "1 4/5 公升"
+            ],
+            "answer": "2 11/15 公升",
+            "explanation": "3：5 ＝ □：(41/9)，□ ＝ (41/9) × 3 ÷ 5 ＝ 41/15 ＝ 2 11/15 公升。"
+      },
+      {
+            "id": "Q29",
+            "category": "比的應用",
+            "prompt": "人體血液的重量對體重的比是 8：100。如果小華的血液是 4 公斤，小華的體重是幾公斤？",
+            "options": [
+                  "50 公斤",
+                  "32 公斤",
+                  "40 公斤",
+                  "60 公斤"
+            ],
+            "answer": "50 公斤",
+            "explanation": "8：100 ＝ 4：□，4 ÷ 8 ＝ 0.5，□ ＝ 100 × 0.5 ＝ 50 公斤。"
+      },
+      {
+            "id": "Q30",
+            "category": "比與時間",
+            "prompt": "從家裡到學校的時間對從家裡到公園的時間比是 13：6，從家裡到學校要花 10 分 50 秒，從家裡到公園要花幾分鐘？",
+            "options": [
+                  "5 分鐘",
+                  "6 分鐘",
+                  "10 分鐘",
+                  "4 分鐘"
+            ],
+            "answer": "5 分鐘",
+            "explanation": "10 分 50 秒 ＝ 650 秒，650 ÷ 13 × 6 ＝ 300 秒 ＝ 5 分鐘。"
+      },
+      {
+            "id": "Q31",
+            "category": "比例分配",
+            "prompt": "有 5 打原子筆，照 2：1 的比例分給姐妹兩人，姐姐和妹妹各得幾枝原子筆？",
+            "options": [
+                  "姐姐 40 枝，妹妹 20 枝",
+                  "姐姐 30 枝，妹妹 30 枝",
+                  "姐姐 45 枝，妹妹 15 枝",
+                  "姐姐 20 枝，妹妹 40 枝"
+            ],
+            "answer": "姐姐 40 枝，妹妹 20 枝",
+            "explanation": "5 打 ＝ 60 枝，2 ＋ 1 ＝ 3，60 × 2/3 ＝ 40，60 × 1/3 ＝ 20。"
+      },
+      {
+            "id": "Q32",
+            "category": "比的應用",
+            "prompt": "隆群飲料店的酸梅汁，其中酸梅原汁對水的比值是 0.4。10 公升的水需要幾公升的酸梅原汁？",
+            "options": [
+                  "4 公升",
+                  "25 公升",
+                  "2.5 公升",
+                  "6 公升"
+            ],
+            "answer": "4 公升",
+            "explanation": "0.4 ＝ 2/5，2：5 ＝ □：10，□ ＝ 4 公升。"
+      },
+      {
+            "id": "Q33",
+            "category": "比例變化",
+            "prompt": "土風舞表演，男生和女生共有 189 人，且男生人數對女生人數的比是 5：4。如果女生人數不變，且男生人數對女生人數的比變成 4：3，男生要增加多少人？",
+            "options": [
+                  "7 人",
+                  "12 人",
+                  "105 人",
+                  "112 人"
+            ],
+            "answer": "7 人",
+            "explanation": "原本男 105 人、女 84 人；比變 4：3 時男 112 人，需增加 112 － 105 ＝ 7 人。"
+      },
+      {
+            "id": "Q34",
+            "category": "比與比值",
+            "prompt": "超商舉辦環保回收活動，每 2 公斤的廢電池可以換 32 元購物抵用金，廢電池重量對購物抵用金的比值是多少？",
+            "options": [
+                  "1/16",
+                  "16",
+                  "2/32",
+                  "1/8"
+            ],
+            "answer": "1/16",
+            "explanation": "2 ÷ 32 ＝ 1/16（或 0.0625）。"
+      },
+      {
+            "id": "Q35",
+            "category": "比與比值",
+            "prompt": "10 公升的水銀重 136 公斤，水銀的重量對水銀的液量比值是多少？",
+            "options": [
+                  "68/5",
+                  "5/68",
+                  "10/136",
+                  "13.2"
+            ],
+            "answer": "68/5",
+            "explanation": "136 ÷ 10 ＝ 68/5（或 13.6）。"
+      },
+      {
+            "id": "Q36",
+            "category": "比例分配",
+            "prompt": "無尾熊清醒時間對睡眠時間的比是 1：5，一天 24 小時中，無尾熊清醒時間和睡眠時間各是幾小時？",
+            "options": [
+                  "清醒 4 小時，睡眠 20 小時",
+                  "清醒 6 小時，睡眠 18 小時",
+                  "清醒 5 小時，睡眠 19 小時",
+                  "清醒 3 小時，睡眠 21 小時"
+            ],
+            "answer": "清醒 4 小時，睡眠 20 小時",
+            "explanation": "1 ＋ 5 ＝ 6，清醒 24 × 1/6 ＝ 4 小時，睡眠 24 × 5/6 ＝ 20 小時。"
+      },
+      {
+            "id": "Q37",
+            "category": "最簡單整數比",
+            "prompt": "一瓶汽水有 2 1/3 公升，一盒鮮奶有 1 公升，汽水對鮮奶的容量比化為最簡單整數比是多少？",
+            "options": [
+                  "7：3",
+                  "3：7",
+                  "2：1",
+                  "7：1"
+            ],
+            "answer": "7：3",
+            "explanation": "7/3：1 同乘以 3 ＝ 7：3。"
+      },
+      {
+            "id": "Q38",
+            "category": "相等的比",
+            "prompt": "和 5：8 相等的比有多少個？",
+            "options": [
+                  "無限多個",
+                  "3 個",
+                  "30 個",
+                  "300 個"
+            ],
+            "answer": "無限多個",
+            "explanation": "比的前項與後項同時乘以或除以不為 0 的數，比值不變，因此有無限多個。"
+      },
+      {
+            "id": "Q39",
+            "category": "比與面積",
+            "prompt": "把 3 公尺的鐵絲按 7：3 分成兩段，再把兩段鐵絲摺成正方形，面積的比為何？",
+            "options": [
+                  "49：9",
+                  "7：3",
+                  "14：6",
+                  "10：6"
+            ],
+            "answer": "49：9",
+            "explanation": "邊長比等於周長比 7：3，面積比為 7²：3² ＝ 49：9。"
+      },
+      {
+            "id": "Q40",
+            "category": "圓周與半徑比值",
+            "prompt": "有一個半徑 50 公分的圓，圓周長和半徑的比值是多少？（圓周率 ＝ 3.14）",
+            "options": [
+                  "6.28",
+                  "3.14",
+                  "2",
+                  "1.57"
+            ],
+            "answer": "6.28",
+            "explanation": "圓周長 ＝ 50 × 2 × 3.14 ＝ 314，314 ÷ 50 ＝ 6.28。"
+      }
+];
+
+    const STORAGE_KEY = "pixar_math_u5_official_record_v1";
+
+    // 遊戲狀態
+    let state = {
+      mode: "LOGIN", // OFFICIAL | WRONG_REVIEW | HIDDEN
+      student: null,
+      questions: [],
+      currentIndex: 0,
+      selectedOption: null,
+      answeredCurrent: false,
+      startTime: 0,
+      officialResults: [], // { question, userAnswer, isCorrect }
+      wrongQueue: [],      // 待訂正的題目物件陣列
+      hiddenCorrect: 0,
+      usedHiddenIds: [],   // 記錄隱藏關卡已出過的題目 ID，重新挑戰時優先換新題
+      hiddenRound: 0
+    };
+
+    // 工具：洗牌陣列
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 檢查此裝置是否已經鎖定過學生身分
+    window.addEventListener("DOMContentLoaded", () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.student && parsed.completed) {
+            restoreLockedRecord(parsed);
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    });
+
+    // 若已作答過，直接進入鎖定後的結算／錯題／隱藏關卡狀態，禁止切換身分
+    function restoreLockedRecord(saved) {
+      state.student = saved.student;
+      state.officialResults = saved.officialResults || [];
+      updateHeaderStudent();
+
+      const wrongItems = state.officialResults
+        .filter(r => !r.isCorrect)
+        .map(r => r.question);
+
+      // 檢查是否已經完成錯題訂正
+      const clearedWrong = saved.wrongCleared === true || wrongItems.length === 0;
+      state.wrongQueue = clearedWrong ? [] : wrongItems;
+
+      showResultScreen(saved.score, saved.correctCount, saved.durationSec, true);
+    }
+
+    function updateHeaderStudent() {
+      if (!state.student) return;
+      document.getElementById("studentHeaderTag").textContent =
+        `🔒 ${state.student.className}班 ${state.student.seatNo}號 ${state.student.studentName}`;
+    }
+
+    function updateRescueTrack(current, total, narrative) {
+      const pct = total > 0 ? Math.min(100, Math.round((current / total) * 100)) : 0;
+      document.getElementById("trackFill").style.width = pct + "%";
+      document.getElementById("progressText").textContent = `進度：${current} / ${total} 關`;
+      if (narrative) {
+        document.getElementById("storyNarrative").textContent = narrative;
+      }
+    }
+
+    // 1. 開始正式救援任務（10題，限一次）
+    function startOfficialMission() {
+      // 再次防呆：若已存在完成紀錄，不允許重新開始正式測驗
+      const existing = localStorage.getItem(STORAGE_KEY);
+      if (existing) {
+        const parsed = JSON.parse(existing);
+        if (parsed && parsed.completed) {
+          alert("此裝置已完成正式作答並鎖定身分，無法重複測驗或切換身分！");
+          restoreLockedRecord(parsed);
+          return;
+        }
+      }
+
+      const className = document.getElementById("inputClass").value.trim();
+      const seatNo = document.getElementById("inputSeat").value.trim();
+      const studentName = document.getElementById("inputName").value.trim();
+
+      if (!className || !seatNo || !studentName) {
+        alert("請完整輸入「班級、座號、姓名」才能啟動救援任務喔！");
+        return;
+      }
+
+      state.student = { className, seatNo, studentName };
+      state.mode = "OFFICIAL";
+      state.questions = shuffle(QUESTION_BANK).slice(0, 10);
+      state.currentIndex = 0;
+      state.officialResults = [];
+      state.startTime = Date.now();
+
+      // 立即寫入鎖定身分（防止重新整理切換名字）
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        student: state.student,
+        completed: false
+      }));
+
+      updateHeaderStudent();
+      document.getElementById("modeBadge").textContent = "🎬 正式救援任務（限一次作答）";
+      document.getElementById("stageTitle").textContent = "救援行動中：突破 10 道比例關卡，救出樂樂核心！";
+      updateRescueTrack(0, 10, "飛船已升空！答對題目推進能量軌道！");
+
+      switchScreen("screenQuiz");
+      renderQuestion();
+    }
+
+    function switchScreen(screenId) {
+      ["screenLogin", "screenQuiz", "screenResult"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(screenId).classList.remove("hidden");
+    }
+
+    // 渲染當前題目
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      state.selectedOption = null;
+      state.answeredCurrent = false;
+
+      document.getElementById("qCategory").textContent = `單元重點：${q.category}`;
+      document.getElementById("qCounter").textContent = `第 ${state.currentIndex + 1} / ${state.questions.length} 題`;
+      document.getElementById("qPrompt").textContent = q.prompt;
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.classList.add("hidden");
+      feedbackBox.className = "feedback-box hidden";
+
+      document.getElementById("btnSubmitAnswer").classList.remove("hidden");
+      document.getElementById("btnNextQuestion").classList.add("hidden");
+
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+      const shuffledOptions = shuffle(q.options);
+
+      shuffledOptions.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (state.answeredCurrent) return;
+          document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          state.selectedOption = opt;
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    // 送出單題答案
+    function submitCurrentAnswer() {
+      if (!state.selectedOption) {
+        alert("請先點選一個答案再送出！");
+        return;
+      }
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const q = state.questions[state.currentIndex];
+      const isCorrect = state.selectedOption === q.answer;
+
+      // 標示按鈕顏色
+      document.querySelectorAll(".option-btn").forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === q.answer) {
+          btn.classList.add("correct");
+        } else if (btn.textContent === state.selectedOption && !isCorrect) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.classList.remove("hidden");
+
+      if (state.mode === "OFFICIAL") {
+        state.officialResults.push({
+          question: q,
+          userAnswer: state.selectedOption,
+          isCorrect
+        });
+
+        const correctSoFar = state.officialResults.filter(r => r.isCorrect).length;
+        if (isCorrect) {
+          feedbackBox.classList.add("ok");
+          feedbackBox.innerHTML = `🎉 <strong>推進成功！能量 +10%</strong><br>${q.explanation}`;
+          updateRescueTrack(correctSoFar, state.questions.length, "太棒了！飛船距離樂樂核心又更近一步！");
+        } else {
+          feedbackBox.classList.add("err");
+          feedbackBox.innerHTML = `⚠️ <strong>護盾受損！這題已收入「錯題修復區」</strong><br>正確答案是：<strong>${q.answer}</strong><br>${q.explanation}`;
+          updateRescueTrack(correctSoFar, state.questions.length, "別灰心，記住解題關鍵，繼續往前衝！");
+        }
+      } else if (state.mode === "WRONG_REVIEW") {
+        if (isCorrect) {
+          feedbackBox.classList.add("ok");
+          feedbackBox.innerHTML = `✅ <strong>修復成功！你已經學會這題了！</strong><br>${q.explanation}`;
+          // 從錯題佇列移除此題
+          state.wrongQueue = state.wrongQueue.filter(item => item.id !== q.id);
+          updateRescueTrack(
+            state.questions.length - state.wrongQueue.length,
+            state.questions.length,
+            "能量核心修復中，離解鎖隱藏關卡越來越近！"
+          );
+        } else {
+          feedbackBox.classList.add("err");
+          feedbackBox.innerHTML = `❌ <strong>還是有點小卡關喔！</strong><br>正確答案是：<strong>${q.answer}</strong><br>請仔細看解析，稍後這題會再出現一次讓你重新挑戰：<br>${q.explanation}`;
+        }
+      } else if (state.mode === "HIDDEN") {
+        if (isCorrect) {
+          state.hiddenCorrect++;
+          feedbackBox.classList.add("ok");
+          feedbackBox.innerHTML = `🔥 <strong>特訓過關！</strong><br>${q.explanation}`;
+        } else {
+          feedbackBox.classList.add("err");
+          feedbackBox.innerHTML = `💡 <strong>特訓提醒：</strong>正確答案是 <strong>${q.answer}</strong><br>${q.explanation}`;
+        }
+        updateRescueTrack(state.currentIndex + 1, state.questions.length, "隱藏特訓進行中，展現你的數學實力！");
+      }
+
+      document.getElementById("btnSubmitAnswer").classList.add("hidden");
+      const nextBtn = document.getElementById("btnNextQuestion");
+      nextBtn.classList.remove("hidden");
+      nextBtn.textContent = (state.currentIndex + 1 < state.questions.length)
+        ? "繼續前進下一關 ➡️"
+        : "查看本階段結算報告 🏁";
+    }
+
+    // 下一題或結算
+    function goNextQuestion() {
+      state.currentIndex++;
+      if (state.currentIndex < state.questions.length) {
+        renderQuestion();
+        return;
+      }
+
+      // 該階段全部題目跑完
+      if (state.mode === "OFFICIAL") {
+        finishOfficialMission();
+      } else if (state.mode === "WRONG_REVIEW") {
+        finishWrongReviewRound();
+      } else if (state.mode === "HIDDEN") {
+        finishHiddenChallenge();
+      }
+    }
+
+    // 完成正式測驗：計算分數、鎖定 localStorage、回傳 Google 試算表
+    function finishOfficialMission() {
+      const durationSec = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+      const correctCount = state.officialResults.filter(r => r.isCorrect).length;
+      const score = correctCount * 10;
+      const wrongItems = state.officialResults.filter(r => !r.isCorrect).map(r => r.question);
+      state.wrongQueue = [...wrongItems];
+
+      const record = {
+        student: state.student,
+        completed: true,
+        score,
+        correctCount,
+        durationSec,
+        officialResults: state.officialResults,
+        wrongCleared: wrongItems.length === 0
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+
+      // 自動送出成績到老師的 Google 表單 -> Google 試算表
+      sendScoreToGoogleSheet(record);
+      showResultScreen(score, correctCount, durationSec, false);
+    }
+
+    function sendScoreToGoogleSheet(record) {
+      const statusBox = document.getElementById("syncStatusBox");
+      if (!TEACHER_CONFIG.GOOGLE_FORM_ACTION) {
+        statusBox.className = "sync-status sync-warn";
+        statusBox.textContent = "⚠️ 老師尚未填入 Google 表單網址（本機成績已鎖定保存，請依老師指示回報分數）。";
+        return;
+      }
+
+      const wrongIds = record.officialResults
+        .filter(r => !r.isCorrect)
+        .map(r => r.question.id)
+        .join(", ") || "全對";
+
+      const formData = new FormData();
+      formData.append(TEACHER_CONFIG.FIELDS.className, record.student.className);
+      formData.append(TEACHER_CONFIG.FIELDS.seatNo, record.student.seatNo);
+      formData.append(TEACHER_CONFIG.FIELDS.studentName, record.student.studentName);
+      formData.append(TEACHER_CONFIG.FIELDS.score, record.score);
+      formData.append(TEACHER_CONFIG.FIELDS.duration, record.durationSec);
+      formData.append(TEACHER_CONFIG.FIELDS.wrongIds, wrongIds);
+
+      fetch(TEACHER_CONFIG.GOOGLE_FORM_ACTION, {
+        method: "POST",
+        mode: "no-cors",
+        body: formData
+      })
+        .then(() => {
+          statusBox.className = "sync-status sync-ok";
+          statusBox.textContent = "✅ 第一次正式救援成績已成功回傳至老師的試算表！";
+        })
+        .catch(() => {
+          statusBox.className = "sync-status sync-warn";
+          statusBox.textContent = "⚠️ 網路連線不穩，請截圖此結算畫面傳給老師！";
+        });
+    }
+
+    function showResultScreen(score, correctCount, durationSec, isRestored) {
+      switchScreen("screenResult");
+      document.getElementById("finalScore").textContent = score;
+      document.getElementById("statCorrect").textContent = `答對：${correctCount} / 10 題`;
+      document.getElementById("statTime").textContent = `耗時：${durationSec} 秒`;
+
+      if (isRestored) {
+        const statusBox = document.getElementById("syncStatusBox");
+        statusBox.className = "sync-status sync-ok";
+        statusBox.textContent = "🔒 你已完成正式作答並鎖定身分，以下為你的正式救援紀錄。";
+      }
+
+      if (state.wrongQueue.length > 0) {
+        document.getElementById("modeBadge").textContent = "🔧 錯題修復階段";
+        document.getElementById("stageTitle").textContent = "樂樂核心還差一點能量！請先修復答錯的題目！";
+        updateRescueTrack(correctCount, 10, `還有 ${state.wrongQueue.length} 題需要修復，答對就能解鎖隱藏關卡！`);
+
+        document.getElementById("wrongGateSection").classList.remove("hidden");
+        document.getElementById("wrongCountText").textContent = state.wrongQueue.length;
+        document.getElementById("bonusUnlockSection").classList.add("hidden");
+      } else {
+        document.getElementById("modeBadge").textContent = "🌟 隱藏關卡已解鎖";
+        document.getElementById("stageTitle").textContent = "救援成功！樂樂核心已恢復光芒！";
+        document.getElementById("goalIcon").textContent = "🎉🧚‍♀️✨";
+        updateRescueTrack(10, 10, "所有錯題皆已學會，隨時可挑戰 6 題隱藏練習關卡！");
+
+        document.getElementById("wrongGateSection").classList.add("hidden");
+        document.getElementById("bonusUnlockSection").classList.remove("hidden");
+      }
+    }
+
+    // 2. 進入錯題區：重新答題，直到每一題都答對學會為止
+    function startWrongReview() {
+      state.mode = "WRONG_REVIEW";
+      state.questions = shuffle(state.wrongQueue);
+      state.currentIndex = 0;
+
+      document.getElementById("modeBadge").textContent = "🔧 錯題修復區（必須全部答對）";
+      document.getElementById("stageTitle").textContent = "錯題修復中：把每一題都真正弄懂！";
+      updateRescueTrack(0, state.questions.length, "重新挑戰剛剛答錯的題目，答對就能修復能量！");
+
+      switchScreen("screenQuiz");
+      renderQuestion();
+    }
+
+    function finishWrongReviewRound() {
+      if (state.wrongQueue.length > 0) {
+        alert(`還有 ${state.wrongQueue.length} 題沒有答對喔！我們再練習一次，把這幾題徹底學會！`);
+        startWrongReview();
+        return;
+      }
+
+      // 錯題全數學會！更新 localStorage 狀態並解鎖隱藏關卡
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      saved.wrongCleared = true;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+
+      alert("🎉 太厲害了！你已經把所有錯題都學會了，正式解鎖「隱藏練習關卡（6題）」！");
+      showResultScreen(saved.score, saved.correctCount, saved.durationSec, true);
+    }
+
+    // 3. 啟動隱藏練習關卡（6題，重新挑戰時優先更換不同題目）
+    function startHiddenChallenge() {
+      state.mode = "HIDDEN";
+      state.hiddenRound++;
+
+      const officialIds = new Set(state.officialResults.map(r => r.question.id));
+      const usedSet = new Set(state.usedHiddenIds);
+
+      // 第一優先：沒在正式測驗出現、也還沒在隱藏關卡玩過的題目
+      let pool = QUESTION_BANK.filter(q => !officialIds.has(q.id) && !usedSet.has(q.id));
+
+      // 第二優先：若池子不夠 6 題，補入尚未在隱藏關卡玩過的題目
+      if (pool.length < 6) {
+        const extra = QUESTION_BANK.filter(q => !usedSet.has(q.id) && !pool.some(p => p.id === q.id));
+        pool = pool.concat(shuffle(extra));
+      }
+
+      // 第三優先：整份 40 題庫都輪過一輪後，重置已用紀錄再抽滿 6 題
+      let selected = shuffle(pool).slice(0, 6);
+      if (selected.length < 6) {
+        state.usedHiddenIds = [];
+        const fallback = shuffle(QUESTION_BANK).filter(q => !selected.some(s => s.id === q.id));
+        selected = selected.concat(fallback.slice(0, 6 - selected.length));
+      }
+
+      selected.forEach(q => {
+        if (!state.usedHiddenIds.includes(q.id)) {
+          state.usedHiddenIds.push(q.id);
+        }
+      });
+
+      state.questions = selected;
+      state.currentIndex = 0;
+      state.hiddenCorrect = 0;
+
+      document.getElementById("modeBadge").textContent = `🔥 隱藏練習關卡 第 ${state.hiddenRound} 輪（6題特訓）`;
+      document.getElementById("stageTitle").textContent = "隱藏關卡：守護記憶聖殿的 6 道全新考驗！";
+      updateRescueTrack(0, 6, `第 ${state.hiddenRound} 輪已更換新題目，看看這次能不能拿下滿分！`);
+
+      switchScreen("screenQuiz");
+      renderQuestion();
+    }
+
+    function finishHiddenChallenge() {
+      const hiddenScore = Math.round((state.hiddenCorrect / 6) * 100);
+      switchScreen("screenResult");
+      document.getElementById("wrongGateSection").classList.add("hidden");
+      document.getElementById("bonusUnlockSection").classList.add("hidden");
+      document.getElementById("hiddenSummarySection").classList.remove("hidden");
+      document.getElementById("hiddenScoreText").textContent = hiddenScore;
+      document.getElementById("hiddenCorrectText").textContent = state.hiddenCorrect;
+      const remaining = Math.max(0, QUESTION_BANK.length - state.usedHiddenIds.length);
+      document.getElementById("poolStatusText").textContent =
+        remaining > 0
+          ? `題庫尚有 ${remaining} 道尚未在隱藏關卡挑戰過的題目，按下方按鈕會換新題！`
+          : "40 題題庫已全部挑戰完畢！再次挑戰將重新洗牌出題。";
+      updateRescueTrack(6, 6, "隱藏特訓完成！你的比例概念已經大幅提升了！");
+    }
+  </script>
+</body>
+</html>
